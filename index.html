@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vite App</title>
+    <script src="https://unpkg.com/vue@3.0.2"></script>
+    <style>
+      .box{
+        padding : 20px;
+        width : 400px;
+        text-align: center;
+        background: lightblue;
+        margin : 20px;
+        display: inline-block;
+      }
+
+    </style>
+  </head>
+  <body>
+    <h2>Hello Vue</h2>
+  
+  <div id="app">
+    <div v-if="showBooks">
+      <ul>
+        <li v-for="book in books">
+         <img :src="'/' + book.image" :alt="book.title">
+          <h3>{{book.title }}</h3>
+          <p>{{ book.author }}</p>
+        </li>
+      </ul>
+    </div>
+
+    <button @click="toggleShowBooks">
+      <span v-if="showBooks">Hide Books</span>
+      <span v-else>Show Books</span>
+    </button>
+
+    <br>
+    <div class="box" @mouseover="handleEvents">mouseover(enter)</div>
+    <div class="box" @mouseleave="handleEvents">mouseleave</div>
+    <div class="box" @dblclick="handleEvents">double click</div>
+    <div class="box" >click me</div>
+  
+  </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
